@@ -435,7 +435,7 @@ body.case-view{min-height:0;height:100dvh;overflow:hidden}
 .site-loader{position:fixed;inset:0;z-index:80;overflow:hidden;isolation:isolate;pointer-events:auto;user-select:none;-webkit-user-select:none}
 .loader-paper{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
 .loader-sheet-layer{fill:var(--paper-color)}.loader-sheet-layer[data-stock="blue"]{fill:var(--tab-blue-color)}.loader-sheet-layer[data-stock="olive"]{fill:var(--tab-olive-color)}.loader-sheet-layer[data-stock="pink"]{fill:var(--tab-mauve-color)}
-.loader-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 var(--loader-font-size)/1 "Portfolio Loader Typewriter",monospace;color:var(--text-color);letter-spacing:.02em;filter:blur(var(--loader-label-blur));transition:opacity var(--loader-word-fade) ease-out;pointer-events:none}
+.loader-word{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:1px;font:400 var(--loader-font-size)/1 "Portfolio Loader Typewriter",monospace;color:var(--text-color);letter-spacing:.02em;filter:blur(var(--loader-label-blur));transition:opacity var(--loader-word-fade) ease-out;pointer-events:none}
 .loader-letter{display:block;width:1ch;opacity:0}
 .loader-letter>span{display:block}
 .loader-type .loader-letter{animation:loader-letter-appear .16s ease-out calc(var(--letter-index) * var(--loader-letter-step)) both}
