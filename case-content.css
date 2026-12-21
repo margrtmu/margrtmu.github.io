@@ -1,66 +1,422 @@
-/* The surrounding application keeps the Astryx frame. The canvas is a case document. */
-[data-case-settings]>summary{cursor:pointer;color:var(--color-text-secondary);padding-block:var(--spacing-2)}
-.case-editor-shell{position:relative;min-width:0}
-.case-paper-canvas{background:var(--color-background-surface);border:calc(var(--spacing-1)/4) solid var(--color-border);padding:var(--spacing-10) calc(var(--spacing-8)*2);min-height:calc(var(--spacing-6)*20);border-radius:var(--radius-control)}
-.case-edit-document{outline:none;min-height:calc(var(--spacing-6)*16);font-size:var(--font-size-base);line-height:1.55;color:var(--color-text-primary);overflow-wrap:anywhere}
-.case-edit-block{position:relative;min-width:0;margin:0 0 var(--spacing-4);padding:var(--spacing-1) 0}
-.case-edit-block p{margin:0;min-height:1.25em;font:500 14px/1.25 "Portfolio Editor Helvetica",Helvetica,Arial,sans-serif;letter-spacing:normal}
-.case-edit-block h2,.case-edit-block h3{margin:0;line-height:1.2;font-weight:600;letter-spacing:-.02em}
-.case-edit-block h2{font-size:2em}.case-edit-block h3{font-size:1.4em}
-.case-edit-block img,.case-edit-block video{display:block;width:100%;height:auto;max-width:100%;border-radius:0;object-fit:contain}
-.case-edit-block[data-block-type=paragraph]:has(p:empty):before,.case-edit-block[data-block-type=paragraph]:has(p>br.ProseMirror-trailingBreak:only-child):before{content:'Напишите текст или / для добавления блока';position:absolute;pointer-events:none;color:var(--color-text-secondary);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.case-edit-block.is-selected{outline:calc(var(--spacing-1)/2) solid var(--color-border-emphasized);outline-offset:var(--spacing-1)}
-.case-edit-block[data-block-type=spacer]{min-height:var(--spacing-12);border:calc(var(--spacing-1)/4) dashed var(--color-border);display:grid;place-items:center}
-.case-edit-block[data-block-type=spacer] p{color:var(--color-text-secondary);pointer-events:none}
-.case-edit-columns{position:relative;margin:0 0 var(--spacing-4)}
-.case-edit-columns-inner{display:grid;grid-template-columns:minmax(0,calc(var(--case-split) - var(--spacing-5))) minmax(0,1fr);gap:var(--spacing-10)}
-.case-edit-column{min-width:0}
-/* A column's last block contributes no second gap below the whole row. */
-.case-edit-column>.case-edit-block:last-child{margin-bottom:0}
-.case-column-divider{position:absolute;top:0;bottom:0;left:var(--case-split);width:var(--spacing-3);margin-left:calc(var(--spacing-3)/-2);padding:0;background:transparent;border:0;cursor:col-resize;touch-action:none}
-.case-column-divider:after{content:'';position:absolute;top:0;bottom:0;left:50%;width:calc(var(--spacing-1)/2);background:var(--color-border);opacity:0}
-.case-column-divider:hover:after,.case-column-divider:focus-visible:after{opacity:1}
-.case-block-tools{position:absolute;z-index:4;white-space:nowrap;touch-action:none}
-.case-block-tools button{min-width:var(--spacing-6);padding:var(--spacing-1);cursor:grab}
-.case-block-tools button:first-child{cursor:pointer}
-.case-insert-menu{position:absolute;left:var(--spacing-4);z-index:8;min-width:calc(var(--spacing-6)*8);border:calc(var(--spacing-1)/4) solid var(--color-border);box-shadow:var(--shadow-med);max-height:70vh;overflow:auto}
-.case-insert-menu button{text-align:left;width:100%}
-.case-style-select{font:inherit;background:var(--color-background-surface);color:var(--color-text-primary);border:calc(var(--spacing-1)/4) solid var(--color-border);border-radius:var(--radius-control);padding:var(--spacing-2)}
-.case-dragging,.case-dragging *{cursor:grabbing!important;user-select:none!important}
-[data-drop-side]:after{content:'';position:absolute;z-index:6;background:var(--color-text-primary);pointer-events:none;border-radius:var(--radius-control)}
-[data-drop-side=before]:after{left:0;right:0;top:calc(var(--spacing-1)*-1);height:calc(var(--spacing-1)/2)}
-[data-drop-side=after]:after{left:0;right:0;bottom:calc(var(--spacing-1)*-1);height:calc(var(--spacing-1)/2)}
-[data-drop-side=left]:after{top:0;bottom:0;left:calc(var(--spacing-3)*-1);width:calc(var(--spacing-1)/2)}
-[data-drop-side=right]:after{top:0;bottom:0;right:calc(var(--spacing-3)*-1);width:calc(var(--spacing-1)/2)}
-.case-document{grid-column:1/-1;min-width:0;padding-bottom:2rem;display:block!important}
-.case-document p{font:500 14px/1.25 var(--font-body);letter-spacing:normal;margin:0 0 1.5rem;white-space:pre-wrap;overflow-wrap:anywhere}
-.case-document h2,.case-document h3{font-family:var(--font-body);line-height:1.15;letter-spacing:-.025em;margin:0 0 1.5rem}
-.case-document h2{font-size:clamp(26px,4vw,48px)}.case-document h3{font-size:clamp(21px,3vw,32px)}
-.case-doc-columns{display:grid;grid-template-columns:var(--case-tracks,minmax(0,calc(var(--case-split) - 12px)) minmax(0,1fr));gap:24px;margin:0 0 24px}
-.case-doc-column{min-width:0}
-.case-doc-column>:last-child{margin-bottom:0}
-.case-doc-spacer{min-width:0;min-height:48px;margin:0 0 24px}
-.case-doc-media{margin:0 0 24px;min-width:0}.case-doc-media img,.case-doc-media video{display:block;width:100%;max-width:100%;height:auto;object-fit:contain}
-@media(max-width:600px){.case-doc-columns{grid-template-columns:minmax(0,1fr)}.case-document p:not(.case-section-label){font-size:14px;line-height:1.3}.case-paper-canvas{padding:var(--spacing-8)}}
-@media(prefers-reduced-motion:reduce){.case-editor-shell *{scroll-behavior:auto!important}}
+[data-case-settings] > summary {
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  padding-block: var(--spacing-2);
+}
 
-/* Editable editorial label, shared with the real case preview. */
-@font-face{font-family:"Portfolio Editor Roboto Mono";src:url("./assets/fonts/roboto-mono-medium-hinted.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
-.case-edit-block[data-section-label] p,.case-document p.case-section-label{font:500 12px/1.3 var(--font-label,"Portfolio Editor Roboto Mono",monospace);letter-spacing:.5px;text-transform:uppercase}
-.case-edit-block[data-section-label] p{min-height:1.3em}
-.case-edit-block[data-section-label] mark,.case-section-label mark{background:var(--text-color,var(--color-text-primary));color:var(--surface-color,var(--color-background-surface));padding:0 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.case-editor-shell {
+  min-width: 0;
+  position: relative;
+}
 
-.case-column-divider:before{content:attr(data-split-label);position:absolute;top:0;left:var(--spacing-4);padding:var(--spacing-1) var(--spacing-2);background:var(--color-text-primary);color:var(--color-background-surface);font:500 12px/1.3 "Portfolio Editor Roboto Mono",monospace;white-space:nowrap;pointer-events:none;opacity:0;z-index:2}
-.case-column-divider:hover:before,.case-column-divider:focus-visible:before,.case-edit-columns.is-resizing>.case-column-divider:before,.case-edit-columns.is-resizing>.case-column-divider:after{opacity:1}
+.case-paper-canvas {
+  background: var(--color-background-surface);
+  border: calc(var(--spacing-1) / 4) solid var(--color-border);
+  padding: var(--spacing-10) calc(var(--spacing-8) * 2);
+  min-height: calc(var(--spacing-6) * 20);
+  border-radius: var(--radius-control);
+}
 
-@font-face{font-family:"Portfolio Editor Helvetica";src:url("./assets/fonts/helvetica-neue-cyr-medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:swap}
-.case-edit-column{overflow-wrap:anywhere}
+.case-edit-document {
+  min-height: calc(var(--spacing-6) * 16);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+  outline: none;
+  line-height: 1.55;
+}
 
-@media(max-width:600px){
- .case-doc-columns[data-mobile-layout=editorial]{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:48px;align-items:start}
- .case-doc-columns[data-mobile-layout=editorial]>[data-mobile-role=label]{grid-column:1;grid-row:1;padding-right:2px}
- .case-doc-columns[data-mobile-layout=editorial]>[data-mobile-role=copy]{grid-column:2/-1;grid-row:1}
- .case-doc-columns[data-mobile-layout=editorial]>[data-mobile-role=empty]{display:none}
- .case-doc-columns[data-mobile-layout=editorial] .case-section-label{max-width:100%;overflow-wrap:anywhere;hyphens:auto;font-size:11px}
- .case-document [data-align=justify]{text-align:justify;text-align-last:left}
+.case-edit-block {
+  min-width: 0;
+  margin: 0 0 var(--spacing-4);
+  padding: var(--spacing-1) 0;
+  position: relative;
+}
+
+.case-edit-block p {
+  letter-spacing: normal;
+  min-height: 1.25em;
+  margin: 0;
+  font: 500 14px / 1.25 Portfolio Editor Helvetica, Helvetica, Arial, sans-serif;
+}
+
+.case-edit-block h2, .case-edit-block h3 {
+  letter-spacing: -.02em;
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.case-edit-block h2 {
+  font-size: 2em;
+}
+
+.case-edit-block h3 {
+  font-size: 1.4em;
+}
+
+.case-edit-block img, .case-edit-block video {
+  object-fit: contain;
+  border-radius: 0;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.case-edit-block[data-block-type="paragraph"]:has(p:empty):before {
+  content: "Напишите текст или / для добавления блока";
+  pointer-events: none;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  position: absolute;
+  overflow: hidden;
+}
+
+.case-edit-block[data-block-type="paragraph"]:has(p > br.ProseMirror-trailingBreak:only-child):before {
+  content: "Напишите текст или / для добавления блока";
+  pointer-events: none;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  position: absolute;
+  overflow: hidden;
+}
+
+.case-edit-block.is-selected {
+  outline: calc(var(--spacing-1) / 2) solid var(--color-border-emphasized);
+  outline-offset: var(--spacing-1);
+}
+
+.case-edit-block[data-block-type="spacer"] {
+  min-height: var(--spacing-12);
+  border: calc(var(--spacing-1) / 4) dashed var(--color-border);
+  place-items: center;
+  display: grid;
+}
+
+.case-edit-block[data-block-type="spacer"] p {
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.case-edit-columns {
+  margin: 0 0 var(--spacing-4);
+  position: relative;
+}
+
+.case-edit-columns-inner {
+  grid-template-columns: minmax(0, calc(var(--case-split)  - var(--spacing-5))) minmax(0, 1fr);
+  gap: var(--spacing-10);
+  display: grid;
+}
+
+.case-edit-column {
+  min-width: 0;
+}
+
+.case-edit-column > .case-edit-block:last-child {
+  margin-bottom: 0;
+}
+
+.case-column-divider {
+  top: 0;
+  bottom: 0;
+  left: var(--case-split);
+  width: var(--spacing-3);
+  margin-left: calc(var(--spacing-3) / -2);
+  cursor: col-resize;
+  touch-action: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  position: absolute;
+}
+
+.case-column-divider:after {
+  content: "";
+  width: calc(var(--spacing-1) / 2);
+  background: var(--color-border);
+  opacity: 0;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+}
+
+.case-column-divider:hover:after {
+  opacity: 1;
+}
+
+.case-column-divider:focus-visible:after {
+  opacity: 1;
+}
+
+.case-block-tools {
+  z-index: 4;
+  white-space: nowrap;
+  touch-action: none;
+  position: absolute;
+}
+
+.case-block-tools button {
+  min-width: var(--spacing-6);
+  padding: var(--spacing-1);
+  cursor: grab;
+}
+
+.case-block-tools button:first-child {
+  cursor: pointer;
+}
+
+.case-insert-menu {
+  left: var(--spacing-4);
+  z-index: 8;
+  min-width: calc(var(--spacing-6) * 8);
+  border: calc(var(--spacing-1) / 4) solid var(--color-border);
+  box-shadow: var(--shadow-med);
+  max-height: 70vh;
+  position: absolute;
+  overflow: auto;
+}
+
+.case-insert-menu button {
+  text-align: left;
+  width: 100%;
+}
+
+.case-style-select {
+  font: inherit;
+  background: var(--color-background-surface);
+  color: var(--color-text-primary);
+  border: calc(var(--spacing-1) / 4) solid var(--color-border);
+  border-radius: var(--radius-control);
+  padding: var(--spacing-2);
+}
+
+.case-dragging, .case-dragging * {
+  cursor: grabbing !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+[data-drop-side]:after {
+  content: "";
+  z-index: 6;
+  background: var(--color-text-primary);
+  pointer-events: none;
+  border-radius: var(--radius-control);
+  position: absolute;
+}
+
+[data-drop-side="before"]:after {
+  left: 0;
+  right: 0;
+  top: calc(var(--spacing-1) * -1);
+  height: calc(var(--spacing-1) / 2);
+}
+
+[data-drop-side="after"]:after {
+  left: 0;
+  right: 0;
+  bottom: calc(var(--spacing-1) * -1);
+  height: calc(var(--spacing-1) / 2);
+}
+
+[data-drop-side="left"]:after {
+  top: 0;
+  bottom: 0;
+  left: calc(var(--spacing-3) * -1);
+  width: calc(var(--spacing-1) / 2);
+}
+
+[data-drop-side="right"]:after {
+  top: 0;
+  bottom: 0;
+  right: calc(var(--spacing-3) * -1);
+  width: calc(var(--spacing-1) / 2);
+}
+
+.case-document {
+  grid-column: 1 / -1;
+  min-width: 0;
+  padding-bottom: 2rem;
+  display: block !important;
+}
+
+.case-document p {
+  font: 500 14px / 1.25 var(--font-body);
+  letter-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0 0 1.5rem;
+}
+
+.case-document h2, .case-document h3 {
+  font-family: var(--font-body);
+  letter-spacing: -.025em;
+  margin: 0 0 1.5rem;
+  line-height: 1.15;
+}
+
+.case-document h2 {
+  font-size: max(26px, min(4vw, 48px));
+}
+
+.case-document h3 {
+  font-size: max(21px, min(3vw, 32px));
+}
+
+.case-doc-columns {
+  grid-template-columns: var(--case-tracks, minmax(0, calc(var(--case-split)  - 12px)) minmax(0, 1fr));
+  gap: 24px;
+  margin: 0 0 24px;
+  display: grid;
+}
+
+.case-doc-column {
+  min-width: 0;
+}
+
+.case-doc-column > :last-child {
+  margin-bottom: 0;
+}
+
+.case-doc-spacer {
+  min-width: 0;
+  min-height: 48px;
+  margin: 0 0 24px;
+}
+
+.case-doc-media {
+  min-width: 0;
+  margin: 0 0 24px;
+}
+
+.case-doc-media img, .case-doc-media video {
+  object-fit: contain;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .case-doc-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .case-document p:not(.case-section-label) {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .case-paper-canvas {
+    padding: var(--spacing-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-editor-shell * {
+    scroll-behavior: auto !important;
+  }
+}
+
+@font-face {
+  font-family: Portfolio Editor Roboto Mono;
+  src: url("./assets/fonts/roboto-mono-medium-hinted.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+.case-edit-block[data-section-label] p, .case-document p.case-section-label {
+  font: 500 12px / 1.3 var(--font-label, "Portfolio Editor Roboto Mono", monospace);
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.case-edit-block[data-section-label] p {
+  min-height: 1.3em;
+}
+
+.case-edit-block[data-section-label] mark, .case-section-label mark {
+  background: var(--text-color, var(--color-text-primary));
+  color: var(--surface-color, var(--color-background-surface));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding: 0 2px;
+}
+
+.case-column-divider:before {
+  content: attr(data-split-label);
+  top: 0;
+  left: var(--spacing-4);
+  padding: var(--spacing-1) var(--spacing-2);
+  background: var(--color-text-primary);
+  color: var(--color-background-surface);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 2;
+  font: 500 12px / 1.3 Portfolio Editor Roboto Mono, monospace;
+  position: absolute;
+}
+
+.case-column-divider:hover:before, .case-edit-columns.is-resizing > .case-column-divider:before, .case-edit-columns.is-resizing > .case-column-divider:after {
+  opacity: 1;
+}
+
+.case-column-divider:focus-visible:before {
+  opacity: 1;
+}
+
+@font-face {
+  font-family: Portfolio Editor Helvetica;
+  src: url("./assets/fonts/helvetica-neue-cyr-medium.ttf") format("truetype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+.case-edit-column {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .case-doc-columns[data-mobile-layout="editorial"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 0;
+    margin-bottom: 48px;
+  }
+
+  .case-doc-columns[data-mobile-layout="editorial"] > [data-mobile-role="label"] {
+    grid-area: 1 / 1;
+    padding-right: 2px;
+  }
+
+  .case-doc-columns[data-mobile-layout="editorial"] > [data-mobile-role="copy"] {
+    grid-area: 1 / 2 / auto / -1;
+  }
+
+  .case-doc-columns[data-mobile-layout="editorial"] > [data-mobile-role="empty"] {
+    display: none;
+  }
+
+  .case-doc-columns[data-mobile-layout="editorial"] .case-section-label {
+    overflow-wrap: anywhere;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    max-width: 100%;
+    font-size: 11px;
+  }
+
+  .case-document [data-align="justify"] {
+    text-align: justify;
+    text-align-last: left;
+  }
 }
