@@ -325,7 +325,7 @@ body.case-view{min-height:0;height:100dvh;overflow:hidden}
  .ink-action:is(:active,.is-pressed) .button-ink::before,.ink-action:is(:active,.is-pressed) .button-ink-echo{clip-path:inset(0);transition-duration:.08s}
  .cursor-trail{display:none}
  .intro-line-break{display:none}
- :root{--grid-columns:4;--grid-rows:5;--grid-margin:12px;--viewport-inline-margin:8px;--viewport-block-margin:6px;--mobile-tab-size:clamp(84px,calc(45vw - 64px),120px);--tab-width:calc(var(--mobile-tab-size) * 5 / 24);--tab-active-width:var(--tab-width);--tab-reserve:0px;--mobile-tab-length:var(--mobile-tab-size);--mobile-tab-reserve:var(--tab-width);--mobile-tab-overlap:calc(var(--mobile-tab-length) / 6);--mobile-category-step:clamp(12px,2.8dvh,24px);--note-top:0px;--note-tab-width:104px;--note-tab-height:clamp(36px,6.3dvh,54px);--first-screen-height:calc(100dvh - 2 * var(--viewport-block-margin) - var(--mobile-tab-reserve) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ :root{--grid-columns:4;--grid-rows:5;--grid-margin:12px;--viewport-inline-margin:8px;--viewport-block-margin:6px;--grain-opacity:.06;--mobile-tab-extra-height:3px;--mobile-tab-size:clamp(84px,calc(45vw - 64px),120px);--tab-width:calc(var(--mobile-tab-size) * 5 / 24 + var(--mobile-tab-extra-height));--tab-active-width:var(--tab-width);--tab-reserve:0px;--mobile-tab-length:var(--mobile-tab-size);--mobile-tab-reserve:var(--tab-width);--mobile-tab-overlap:calc(var(--mobile-tab-length) / 6);--mobile-category-step:clamp(12px,2.8dvh,24px);--note-top:0px;--note-tab-width:104px;--note-tab-height:clamp(36px,6.3dvh,54px);--first-screen-height:calc(var(--mobile-page-height,100dvh) - 2 * var(--viewport-block-margin) - var(--mobile-tab-reserve) - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
  body{padding-block:calc(var(--viewport-block-margin) + var(--mobile-tab-reserve) + env(safe-area-inset-top)) calc(var(--viewport-block-margin) + env(safe-area-inset-bottom));height:100dvh;min-height:0;overflow-x:clip}
  .folder{width:calc(100% - 2 * var(--viewport-inline-margin));margin-inline:var(--viewport-inline-margin)}
  /* The home composition keeps five rows; every other mobile sheet uses six. */
@@ -357,17 +357,19 @@ body.case-view{min-height:0;height:100dvh;overflow:hidden}
  .photo-stack{grid-column:2/4;grid-row:3/5;width:calc(100% - 4px);height:calc(1.5 * var(--grid-row-height) + .5 * var(--grid-gutter));align-self:start;aspect-ratio:auto;margin:0}
  .portrait-frame img{object-position:58% 40%;transform:none}
  .caption-frame{width:110%;right:-48%;bottom:-12%;transform:rotate(-10deg) scale(.858333)}
- .page{--emboss-fit-width:1.02;--emboss-crop-descent:.5}
+ .page{--emboss-fit-width:1;--emboss-crop-descent:.5}
  .works-page,.contact-page{--emboss-crop-descent:0;--emboss-bottom-inset:var(--grid-margin)}
- #page-playground{--emboss-fit-width:1.08;--emboss-crop-descent:.55}
+ #page-playground{--emboss-fit-width:1;--emboss-crop-descent:.55}
  .home-page{--emboss-font-size:250px}
  .page>.embossed-word{left:0;width:100%;bottom:0}
- #page-playground>.embossed-word{left:-4px}
+ #page-playground>.embossed-word{left:0}
  .categories{font-size:clamp(9px,1.4dvh,11px);grid-template-columns:repeat(3,minmax(0,1fr));grid-row:5/6;align-self:center;row-gap:clamp(8px,2dvh,20px);margin:0;padding-top:0;transform:translateY(-30px)}
  .categories a{padding-top:var(--direction-step);min-height:0}
  .categories a:nth-child(3n+1){--direction-step:0px}.categories a:nth-child(3n+2){--direction-step:var(--mobile-category-step)}.categories a:nth-child(3n){--direction-step:calc(2 * var(--mobile-category-step))}
  .about-trigger,.vellum-note{left:-2px;transform:rotate(0)}
  .about-trigger{padding-inline:27px 8px;font-size:clamp(9px,1.4dvh,11px)}
+ .about-trigger:focus:not(:focus-visible),.vellum-note:focus:not(:focus-visible){outline:none}
+ .folder.note-touch :is(.about-trigger,.vellum-note):focus{outline:none}
  .paperclip{width:clamp(20px,3.2dvh,27px);height:calc(var(--note-tab-height) - 2px);left:2px;top:-2px}
  .folder[data-page=works]{--works-sheet-height:var(--first-screen-height)}
  .folder[data-page=case]{--case-sheet-height:var(--first-screen-height)}
@@ -399,7 +401,7 @@ body.case-view{min-height:0;height:100dvh;overflow:hidden}
  .contact-copy{font-size:clamp(9px,2.6vw,10px);gap:3px}
  .contact-copy svg{width:10px;height:10px}
  .contact-field>label{padding:10px 6px 8px 0;font-size:clamp(9px,2.7vw,11px);white-space:nowrap}
- .contact-field :is(input,select,textarea){padding-top:8px;padding-bottom:8px}
+ .contact-field :is(input,select,textarea){font-size:16px;padding-top:8px;padding-bottom:8px}
  .contact-select svg{top:14px}
 }
 /* A short six-row module cannot hold the title and wrapped category list.
