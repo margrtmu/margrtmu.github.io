@@ -197,6 +197,7 @@
   --button-ink-ease: cubic-bezier(.22, .75, .2, 1);
   --button-ink-fill: var(--text-color);
   --button-ink-text-color: var(--paper-color);
+  --cursor-default: default;
   font-family: var(--font-body);
   font-weight: var(--font-body-weight);
   font-synthesis: none;
@@ -225,6 +226,7 @@ body {
   min-height: calc(var(--first-screen-height)  + 2 * var(--viewport-block-margin));
   background: var(--background-color);
   isolation: isolate;
+  cursor: var(--cursor-default);
   margin: 0;
   overflow-x: hidden;
 }
@@ -318,6 +320,26 @@ a:focus-visible {
   height: 1px;
   position: absolute;
   overflow: hidden;
+}
+
+a[href] {
+  cursor: pointer;
+}
+
+.contact-field input, .contact-field textarea, [contenteditable="true"] {
+  cursor: text;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --cursor-default: url("./assets/cursor/fountain-nib.svg?v=white-4") 2 2, url("./assets/cursor/fountain-nib.png?v=white-4") 2 2, default;
+  }
+}
+
+@media (forced-colors: active) {
+  :root {
+    --cursor-default: default;
+  }
 }
 
 .folder {
@@ -445,7 +467,7 @@ a:focus-visible {
   letter-spacing: calc(.5px - .02em);
   -webkit-user-select: none;
   user-select: none;
-  cursor: default;
+  cursor: var(--cursor-default);
   align-items: center;
   gap: 12px;
   display: flex;
@@ -475,7 +497,7 @@ a:focus-visible {
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
-  cursor: default;
+  cursor: var(--cursor-default);
   position: relative;
   overflow: visible;
 }
@@ -1307,7 +1329,7 @@ body.case-view {
 
 .contact-social-link.is-pending {
   color: var(--secondary-text-color);
-  cursor: default;
+  cursor: var(--cursor-default);
 }
 
 .contact-email-row dd {
@@ -1524,14 +1546,14 @@ body.case-view {
 
 :-webkit-any(.project-tags, .case-labels) > li {
   background: var(--tag-fill);
-  cursor: default;
+  cursor: var(--cursor-default);
   padding: 1px 3px;
   line-height: 1.3;
 }
 
 :is(.project-tags, .case-labels) > li {
   background: var(--tag-fill);
-  cursor: default;
+  cursor: var(--cursor-default);
   padding: 1px 3px;
   line-height: 1.3;
 }

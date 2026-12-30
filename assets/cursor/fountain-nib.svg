@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="28" viewBox="0 0 24 28">
+  <title>Наконечник перьевой ручки</title>
+  <g transform="translate(7.634 12.595) rotate(-28)">
+    <path d="M0-12C-1.6-8.1-5.2-1.7-6.6 2L-4.1 10.2H4.1L6.6 2C5.2-1.7 1.6-8.1 0-12Z" fill="#fff" stroke="#1e1e1e" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M0-10.4V-1" fill="none" stroke="#1e1e1e" stroke-width=".8" stroke-linecap="round"/>
+    <circle cx="0" cy=".1" r="1.15" fill="#1e1e1e"/>
+  </g>
+</svg>
